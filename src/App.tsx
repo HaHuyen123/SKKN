@@ -2352,7 +2352,7 @@ ${finalResult.content}`;
   const exportToDocx = async () => {
     setIsLoading(true);
     try {
-      const { sections: exportSections } = await normalizeDraftForExport(true);
+      const exportSections = { ...data.sections };
       const referencesMarkdown = buildReferencesSectionMarkdown(exportSections);
       const referencesBodyHtml = renderMarkdown(
         referencesMarkdown.replace(/^##\s*IV\.\s*Tài liệu tham khảo\s*$/im, '').trim(),
@@ -2498,7 +2498,7 @@ ${bodyHtml}
       a.click();
       URL.revokeObjectURL(url);
     } catch (error: any) {
-      Swal.fire('Lỗi', error.message || 'Không thể chuẩn hóa và xuất file Word.', 'error');
+      Swal.fire('Lỗi', error.message || 'Không thể xuất file Word.', 'error');
     } finally {
       setIsLoading(false);
     }
@@ -2547,7 +2547,7 @@ ${bodyHtml}
                 <p className="font-semibold">Chuẩn hóa tổng độ dài trước khi xuất</p>
                 <p>Tổng hiện tại khoảng {draftLengthMetrics.totalActualWords} từ (~{draftLengthMetrics.totalActualPages} trang), mục tiêu khoảng {draftLengthMetrics.totalTargetWords} từ (~{draftLengthMetrics.totalTargetPages} trang).</p>
                 <p>{draftDeltaLabel}</p>
-                <p className="text-xs opacity-80">Khi bấm xuất file, app sẽ tự cân lại một vài mục lớn nếu tổng độ dài còn lệch nhiều.</p>
+                <p className="text-xs opacity-80">Nếu muốn AI cân lại độ dài trước khi xuất, hãy bấm "Chuẩn hóa toàn bài". Nút tải Word sẽ xuất ngay từ nội dung hiện tại và không gọi API.</p>
               </div>
             )}
             <div className="flex flex-wrap gap-3">
